@@ -452,10 +452,17 @@ class Mission(Node):
 
     def publish_floor_pallet_scan(self):
         """Publish virtual LaserScan of stationary floor pallets below the 1.06 m LiDAR plane."""
-        pose = self.robot_map_pose()
-        if pose is None or 'scan' not in self.data:
+        scan = self.data.get('scan')
+        if scan is None:
             return
-        rx, ry, ryaw = pose
+        try:
+            tf = self.tf_buffer.lookup_transform('map', 'base_link', rclpy.time.Time())
+            t = tf.transform.translation
+            q = tf.transform.rotation
+            rx, ry = t.x, t.y
+            ryaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y**2 + q.z**2))
+        except Exception:
+            return
         boxes = []
         active_phase = self.task.get('phase') if (self.task and self.task.get('status') == 'Running') else None
         carried_phases = ('nav_pickup', 'dock_pickup', 'lift_pickup', 'withdraw_pickup', 'nav_drop', 'approach_drop', 'place_load')
@@ -470,7 +477,7 @@ class Mission(Node):
                 # Pallet is 0.60m (X) x 0.80m (Y) when oriented along N/S, plus 4 cm safety margin
                 boxes.append((px - 0.34, px + 0.34, py - 0.44, py + 0.44))
 
-        n_rays = 180
+        n_rays = 360
         angle_min = -math.pi
         angle_inc = 2.0 * math.pi / n_rays
         ranges = [15.0] * n_rays
@@ -498,7 +505,7 @@ class Mission(Node):
                 ranges[i] = best
 
         msg = LaserScan()
-        msg.header.stamp = self.data['scan'].header.stamp
+        msg.header.stamp = tf.header.stamp
         msg.header.frame_id = 'base_link'
         msg.angle_min = angle_min
         msg.angle_max = angle_min + (n_rays - 1) * angle_inc
