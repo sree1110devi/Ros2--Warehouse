@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16352f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="operator-token" content="__TOKEN__">
+  <title>Warehouse WMS Dispatch</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/dashboard.js"></script>
+</head>
+<body data-role="__ROLE__" data-mobile-tab="dispatch">
+  <header class="topbar">
+    <div><span class="mark" aria-hidden="true"></span>Warehouse Multi-Bay WMS</div>
+    <div class="topbar-meta"><span id="role"></span><span class="connection" id="connection">Connecting</span></div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Warehouse Operations</h1>
+      <p>Multi-Bay Inventory · Autonomous Nav2 Transit · Rack Placement &amp; Retrieval</p>
+    </section>
+    <div class="columns">
+      <div class="primary">
+        <section class="card aisle-card" data-tab="schematic" aria-labelledby="aisle-title">
+          <div class="card-heading"><h2 id="aisle-title">Warehouse Floor &amp; Rack Schematic</h2><span>Live Simulation Telemetry</span></div>
+          <canvas id="aisle" width="760" height="400" role="img" aria-label="Top-down schematic of the full warehouse, racks, floor bays, pallets and stacker"></canvas>
+          <div class="legend">
+            <span class="robot-dot">Compact Stacker</span>
+            <span class="pallet1-dot">Pallet 1 (Carton)</span>
+            <span class="pallet2-dot">Pallet 2 (Green Wrap)</span>
+            <span class="rack-dot">Active Rack Slots</span>
+          </div>
+        </section>
+        <section class="card activity" data-tab="activity" aria-labelledby="activity-title">
+          <h2 id="activity-title">Activity Log</h2>
+          <ol id="events"><li>Waiting for simulation startup.</li></ol>
+        </section>
+      </div>
+      <aside>
+        <section class="card" data-tab="inventory">
+          <div class="card-heading"><h2>Warehouse Inventory</h2></div>
+          <dl id="inventory-list"></dl>
+        </section>
+        <section class="card" data-tab="dispatch">
+          <div class="card-heading"><h2>Mission Dispatch</h2><span id="task-status">Idle</span></div>
+          <div class="operator-only">
+            <div class="dispatch-form">
+              <label>
+                <span>Source (Occupied)</span>
+                <select id="src-select"></select>
+              </label>
+              <label>
+                <span>Destination (Empty)</span>
+                <select id="dst-select"></select>
+              </label>
+              <button id="dispatch-btn" type="button" disabled>Dispatch Transfer</button>
+            </div>
+            <p id="feedback" role="status"></p>
+          </div>
+          <ol id="phases" class="phases"></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <nav class="mobile-nav" aria-label="Mobile sections">
+    <button type="button" data-tab-btn="dispatch" class="active">Dispatch</button>
+    <button type="button" data-tab-btn="schematic">Map</button>
+    <button type="button" data-tab-btn="inventory">Bays</button>
+    <button type="button" data-tab-btn="activity">Log</button>
+  </nav>
+</body>
+</html>

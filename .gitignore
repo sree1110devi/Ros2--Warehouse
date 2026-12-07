@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Simulation & runtime logs / temporary maps
+logs/
+*.log
+*.csv
+*.pgm
+scenario.sdf
+warehouse-map.yaml
+
+# Environment & secrets
+.env
+.env.*
+
+# Node / Editor / OS
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
